@@ -1,0 +1,4 @@
+<figure class="ng-photo">
+<a href="{{ .Get "src" | relURL }}" target="_blank" rel="noopener noreferrer" aria-label="查看大图：{{ .Get "alt" }}"><img src="{{ .Get "src" | relURL }}" alt="{{ .Get "alt" }}" width="{{ .Get "width" }}" height="{{ .Get "height" }}" loading="lazy" decoding="async"></a>
+{{ with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
