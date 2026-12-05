@@ -1,0 +1,5 @@
+{{ define "main" }}
+<section class="ng-collection wrap">
+<header class="ng-heading"><p class="eyebrow">BARRON’S · NOVEMBER 30, 2026</p><h1>{{ .Title }}</h1><div class="ng-deck">{{ .Content }}</div></header>
+<div class="ng-cards">{{ range .RegularPages.ByWeight }}<article class="ng-card"><a href="{{ .RelPermalink }}">{{ with .Params.hero }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}<div class="ng-card-copy"><p class="eyebrow">财经阅读 · 全文整理</p><h2>{{ .Title }}</h2><p>{{ .Description }}</p><span>阅读全文与深度点评 ↗</span></div></a></article>{{ end }}</div>
+</section>{{ end }}

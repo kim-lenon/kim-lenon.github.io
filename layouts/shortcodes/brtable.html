@@ -1,0 +1,2 @@
+<figure class="ng-photo br-table"><a href="{{ .Get "src" | relURL }}" target="_blank" rel="noopener noreferrer" aria-label="查看第 {{ .Get "page" }} 页数据表大图"><img src="{{ .Get "src" | relURL }}" alt="文件第 {{ .Get "page" }} 页数据表" width="{{ .Get "width" }}" height="{{ .Get "height" }}" loading="lazy"></a><figcaption>原文数据表 · PDF 第 {{ .Get "page" }} 页 · 点击放大</figcaption></figure>
+<details class="br-table-text"><summary>展开表格文字内容</summary><div class="br-transcript">{{ .Inner | htmlEscape | safeHTML }}</div></details>
