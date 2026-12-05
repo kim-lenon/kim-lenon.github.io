@@ -8,7 +8,7 @@
     const query = search.value.trim().toLocaleLowerCase();
     let count = 0;
     for (const row of rows) {
-      const visible = (active === 'all' || row.dataset.topic === active) && row.dataset.search.toLocaleLowerCase().includes(query);
+      const visible = (active === 'all' || row.dataset.topic.split("|").includes(active)) && row.dataset.search.toLocaleLowerCase().includes(query);
       row.hidden = !visible;
       if (visible) count++;
     }
