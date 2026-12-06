@@ -1,0 +1,7 @@
+{{ define "main" }}
+<section class="ng-collection wrap ec-collection">
+<header class="ng-heading ec-intro"><div><p class="eyebrow">THE ECONOMIST · DECEMBER 5, 2026</p><h1>{{ .Title }}</h1><div class="ng-deck">{{ .Content }}</div><p class="ec-stats">64 篇文章 · 16 个版块 · 封面插画与 6 幅数据图 · 每篇附深度点评</p></div><figure><a href="{{ .Params.hero | relURL }}" target="_blank" rel="noopener"><img src="{{ .Params.hero | relURL }}" width="1376" height="768" alt="提供的中文 PDF 封面插画：高高堆叠的集装箱与货船"></a><figcaption>封面插画 · 取自用户提供的中文 PDF</figcaption></figure></header>
+<nav class="ec-section-nav" aria-label="本期版块导航">{{ range .Params.edition_sections }}<a href="#{{ . | anchorize }}">{{ . }}</a>{{ end }}</nav>
+{{ $all := .RegularPages.ByWeight }}{{ range .Params.edition_sections }}{{ $name := . }}{{ $pages := where $all "Params.edition_section" $name }}
+<section class="ec-section" id="{{ $name | anchorize }}"><div class="ec-section-title"><h2>{{ $name }}</h2><span>{{ len $pages }} 篇</span></div><div class="ng-cards">{{ range $pages }}<article class="ng-card ec-card"><a href="{{ .RelPermalink }}">{{ with .Params.hero }}<img src="{{ . | relURL }}" alt="{{ $.Title }}：文章配图" loading="lazy">{{ end }}<div class="ng-card-copy"><p class="eyebrow">{{ .Params.edition_section }} · 全文与点评</p><h3>{{ .Title }}</h3><p class="ec-card-deck">{{ .Description }}</p><span>阅读全文 ↗</span></div></a></article>{{ end }}</div></section>{{ end }}
+</section>{{ end }}
