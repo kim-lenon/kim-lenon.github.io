@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="ng-story">
+<header class="ng-heading wrap">
+<a class="back-link" href="{{ "notes/readers-digest-2026-12-2027-01/" | relURL }}">← 返回本期图文目录</a>
+<p class="eyebrow">{{ .Params.series }}</p>
+<h1>{{ .Title }}</h1><p class="ng-deck">{{ .Description }}</p><p class="rd-byline">原文作者：{{ .Params.author }} · {{ .Params.photo_count }} 幅配图</p>
+</header>
+<div class="ng-article-grid wrap"><aside class="ng-toc"><p class="eyebrow">阅读导航</p>{{ .TableOfContents }}<a href="{{ "notes/readers-digest-2026-12-2027-01/" | relURL }}">本期全部十五篇 →</a></aside><div class="ng-prose">{{ .Content }}</div></div>
+<footer class="ng-bottom wrap"><a class="primary-link" href="{{ "notes/readers-digest-2026-12-2027-01/" | relURL }}">继续阅读本期专题 →</a></footer>
+</article>
+{{ end }}

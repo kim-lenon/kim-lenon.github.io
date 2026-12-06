@@ -1,0 +1,5 @@
+{{ define "main" }}
+<section class="ng-collection wrap rd-collection">
+<header class="ng-heading rd-collection-heading"><div><p class="eyebrow">READER’S DIGEST · HOLIDAY ISSUE</p><h1>{{ .Title }}</h1><div class="ng-deck">{{ .Content }}</div><p>15 篇文章与专题 · 33 幅原刊配图 · 每篇附深度点评</p></div><a class="rd-cover" href="{{ .Params.hero | relURL }}" target="_blank" rel="noopener"><img src="{{ .Params.hero | relURL }}" alt="本期《读者文摘》假日合刊封面" width="1196" height="1671"></a></header>
+<div class="ng-cards">{{ range .RegularPages.ByWeight }}<article class="ng-card"><a href="{{ .RelPermalink }}"><img src="{{ .Params.hero | relURL }}" alt="{{ .Title }}" loading="lazy"><div class="ng-card-copy"><p class="eyebrow">{{ index .Params.tags 1 }} · {{ .Params.photo_count }} 幅配图</p><h2>{{ .Title }}</h2><p>{{ .Description }}</p><span>阅读全文与深度点评 ↗</span></div></a></article>{{ end }}</div>
+</section>{{ end }}

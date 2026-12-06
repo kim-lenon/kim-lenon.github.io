@@ -10,10 +10,11 @@
 {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">{{ end }}
 <link rel="stylesheet" href="{{ "css/photo-essay.css" | relURL }}">
 <link rel="stylesheet" href="{{ "css/barrons.css" | relURL }}">
+{{ if in .RelPermalink "readers-digest-2026-12-2027-01" }}<link rel="stylesheet" href="{{ "css/readers-digest.css" | relURL }}">{{ end }}
 </head>
 <body>
 <a class="skip-link" href="#main">跳到正文</a>
-<header class="site-header wrap"><a class="brand" href="{{ "" | relURL }}" aria-label="KIM 学习笔记，返回首页"><img class="brand-mark" src="{{ "images/brand/kim-reading.svg" | relURL }}" width="48" height="48" alt=""><span class="brand-wordmark"><strong>KIM <span>学习笔记</span></strong><small>阅读 · 思考 · 点评</small></span></a><nav aria-label="主导航"><a href="{{ "notes/nfpeople-2026-35/" | relURL }}">人物周刊</a><a href="{{ "notes/barrons-2026-11-30/" | relURL }}">巴伦周刊</a><a href="{{ "notes/national-geographic-2026-12/" | relURL }}">国家地理</a><a href="{{ "notes/new-yorker-2026-11-23/" | relURL }}">纽约客</a><a href="{{ "notes/dan-koe/" | relURL }}">年度阅读</a><a href="{{ "about/" | relURL }}">关于</a><a href="https://github.com/kim-lenon/kim-lenon.github.io">GitHub ↗</a></nav></header>
+<header class="site-header wrap"><a class="brand" href="{{ "" | relURL }}" aria-label="KIM 学习笔记，返回首页"><img class="brand-mark" src="{{ "images/brand/kim-reading.svg" | relURL }}" width="48" height="48" alt=""><span class="brand-wordmark"><strong>KIM <span>学习笔记</span></strong><small>阅读 · 思考 · 点评</small></span></a><nav aria-label="主导航"><a href="{{ "notes/readers-digest-2026-12-2027-01/" | relURL }}">读者文摘</a><a href="{{ "notes/nfpeople-2026-35/" | relURL }}">人物周刊</a><a href="{{ "notes/barrons-2026-11-30/" | relURL }}">巴伦周刊</a><a href="{{ "notes/national-geographic-2026-12/" | relURL }}">国家地理</a><a href="{{ "notes/new-yorker-2026-11-23/" | relURL }}">纽约客</a><a href="{{ "notes/dan-koe/" | relURL }}">年度阅读</a><a href="{{ "about/" | relURL }}">关于</a><a href="https://github.com/kim-lenon/kim-lenon.github.io">GitHub ↗</a></nav></header>
 <main id="main">{{ block "main" . }}{{ end }}</main>
 <footer class="site-footer wrap"><span>把值得反复思考的想法，留在这里。</span><span>Hugo · <a href="{{ "index.xml" | relURL }}">RSS</a></span></footer>
 <script src="{{ "js/site.js" | relURL }}" defer></script>
